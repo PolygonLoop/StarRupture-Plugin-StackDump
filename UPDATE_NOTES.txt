@@ -1,0 +1,7 @@
+Stops the 20-35 s freezes when the game logs an ensure() stack trace, by keeping the game's debug symbol file from loading.
+Blocks at several layers: KernelBase and kernel32 CreateFileW, plus ntdll NtCreateFile and NtOpenFile (HookNtdll, on by default).
+Reads the symbol file name from inside the game exe as well as from its file name.
+Startup self-test (RunSelfTest, on by default): logs Self-test PASSED or FAILED without waiting for an ensure.
+Logs where dbghelp is loaded from, and whether it runs under Wine/Proton.
+VerboseLogging setting, a per-hook startup report, and a session summary at exit.
+Updates through the mod loader's auto-updater.
